@@ -7,24 +7,19 @@ const PILLARS = [
     index: "01",
     title: "Mood & Narrative",
     body: "Every product has a world. We find it before we draw a single screen — tone, character, the feeling it should leave behind.",
-    art: `   \\ | /
-   ─ ✳ ─
-   / | \\`,
+    art: `✳`,
   },
   {
     index: "02",
     title: "Lightweight Tech",
     body: "Vector, type, and small motion. Expressive without the weight — performant by default, not as an afterthought.",
-    art: ` ┌──────┐
- │ ▸ _   │
- └──────┘`,
+    art: `▸_`,
   },
   {
     index: "03",
     title: "Clear Flow",
     body: "From see → understand → try → buy. Every layer earns its place; nothing exists just to fill a screen.",
-    art: `● → ◑ → ◉
-see  → buy`,
+    art: `○ → ●`,
   },
 ];
 
@@ -77,12 +72,12 @@ export function ApproachSection() {
             className="group relative flex flex-col rounded-xl border border-border bg-card/40 p-6 transition-colors hover:border-brand/40 hover:bg-card sm:p-7"
           >
             <div className="flex items-center justify-between">
-              <pre
+              <span
                 aria-hidden
-                className="m-0 font-mono text-[13px] leading-tight text-brand"
+                className="font-mono text-3xl font-medium leading-none text-brand sm:text-4xl"
               >
                 {p.art}
-              </pre>
+              </span>
               <span className="font-mono text-xs text-muted-foreground">
                 [{p.index}]
               </span>

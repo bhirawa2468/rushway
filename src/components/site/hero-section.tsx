@@ -10,8 +10,8 @@ const STATUS_ITEMS = [
   "GUBIK®",
   "EST. 2025",
   "PRODUCT & UI DESIGN STUDIO",
-  "JAKARTA · ID",
-  "STATUS: OPEN FOR Q1",
+  "JAVA · ID",
+  "STATUS: ACCEPTING WORK",
 ];
 
 const TICKER = [
@@ -76,7 +76,7 @@ export function HeroSection() {
 
         {/* Headline */}
         <h1 className="mt-7">
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-6 -mb-6">
             <motion.span
               className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
               initial={{ y: "110%" }}
@@ -86,7 +86,7 @@ export function HeroSection() {
               Lightweight
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-6 -mb-6">
             <motion.span
               className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
               initial={{ y: "110%" }}
@@ -96,7 +96,7 @@ export function HeroSection() {
               Product
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-6 -mb-6">
             <motion.span
               className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
               initial={{ y: "110%" }}
@@ -132,12 +132,14 @@ export function HeroSection() {
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
               founded
             </p>
-            <p className="mt-1 font-display text-5xl font-bold tracking-tight sm:text-6xl">
-              2025
-            </p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              Jakarta · ID
-            </p>
+            <div className="mt-1 flex flex-row items-baseline gap-3 lg:flex-col lg:items-start lg:gap-0">
+              <p className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
+                2025
+              </p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground lg:mt-1">
+                Java · ID
+              </p>
+            </div>
           </motion.div>
         </div>
 

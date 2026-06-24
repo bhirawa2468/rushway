@@ -81,6 +81,9 @@ export function WorkSection() {
                 <p className="mt-1.5 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {w.desc}
                 </p>
+                <span className="mt-2 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:hidden">
+                  {w.type}
+                </span>
               </div>
               <span className="col-span-12 hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:col-span-3 sm:block sm:text-right">
                 {w.type}

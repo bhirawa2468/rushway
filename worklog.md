@@ -51,3 +51,24 @@ Stage Summary:
 - Lint: 0 errors, 0 warnings. Dev server healthy on :3000.
 - Key copy shifts (ID→EN): tagline "Visual yang kuat..." → "Strong visual. Light code. Clear flow."; "Start a project" → "Say hello" / "Send a note"; "Lima langkah" → "Three quiet principles, five honest steps"; manifesto bullets → softened narrative.
 - New files: studio-section, approach-section, expertise-section, convictions-section, notes-section. Removed: gap, answer, pillars, services, process.
+
+---
+Task ID: 3
+Agent: main (Z.ai Code)
+Task: Fix headline clipping, make marquee ribbons loop horizontally, replace cluttered pillars ASCII with cleaner glyphs, change Jakarta→Java + status to a unique term (no Q1), replace placeholder name with international names, make mobile unique-but-aligned, and bump thin digitized fonts to more readable weights while keeping the digital vibe.
+
+Work Log:
+- Diagnosed marquee not animating: in Tailwind CSS 4, custom classes inside `@layer utilities` are tree-shaken unless detected as utilities → animationName was `none`. Moved `.animate-marquee`, `.animate-marquee-rev`, `.marquee-pause`, `.bg-grid`, `.bg-grain`, `.font-display`, `.font-serif-it`, `.cursor-blink`, `.scrollbar-thin` out of `@layer utilities` into plain CSS so they're always emitted. Verified animationName=gubik-marquee, duration=28s, infinite, running. Both hero ticker + footer tagline ribbons now loop horizontally.
+- Diagnosed headline clipping: `overflow-hidden` wrappers + `leading-[0.92]` clipped descenders (scrollH 131 vs boxH 110). Initial `pb-[0.16em]` fix failed because `em` was relative to the wrapper's inherited 16px font, not the 120px headline. Changed to fixed `pb-6 -mb-6` (24px) on all 3 reveal wrappers → boxH now 134.4 > scrollH 134, no clipping. Descenders (the "g" in Lightweight) fully visible.
+- Replaced cluttered 3-line ASCII in approach pillars with clean single-glyph motifs at text-3xl/4xl: `✳` (Mood & Narrative), `▸_` (Lightweight Tech), `○ → ●` (Clear Flow). Switched from `<pre>` to `<span>` for cleaner rendering.
+- Updated status: "JAKARTA · ID" → "JAVA · ID"; "STATUS: OPEN FOR Q1" → "STATUS: ACCEPTING WORK". Applied in hero status bar, hero stat block, footer bottom bar. Regenerated OG image (Java · ID). Confirmed no "Jakarta" or "Q1" anywhere on the page.
+- Replaced contact form placeholder "e.g. Rani Pratama" → "e.g. Alex Morgan" (international).
+- Made mobile distinct but aligned: (1) hero stat block now uses `flex-row items-baseline gap-3 lg:flex-col` so "2025" + "Java · ID" sit inline horizontally on mobile (unique rhythm) and stack vertically on desktop; (2) work-list type label now shows as an inline tag under each item on mobile (`sm:hidden`) while keeping its own right-aligned column on desktop.
+- Bumped JetBrains Mono font weights from ["400","500","600"] → ["500","600","700"] (dropped 400) so all mono labels/ticker/ASCII render at 500+ weight — more readable while keeping the digital/code vibe. Inter/Space Grotesk/Instrument Serif unchanged.
+- Verified with Agent Browser + VLM: headline not clipped (desktop+mobile), marquees moving (transform confirmed changing over time for both hero + footer), pillars glyphs clean/bold/visible, mobile hero stat inline, mobile work type visible inline, no overflow (desktop+mobile), no errors, status text correct, placeholder correct. Lint: 0 errors, 0 warnings.
+
+Stage Summary:
+- All 7 requested changes shipped and verified: (1) headline not clipped, (2) marquee ribbons loop horizontally, (3) clean pillars ASCII, (4) Java + ACCEPTING WORK, (5) Alex Morgan placeholder, (6) mobile unique-but-aligned, (7) readable mono weights.
+- Root cause of marquee failure: Tailwind 4 `@layer utilities` tree-shaking. Fix: plain CSS for custom classes.
+- Root cause of headline clip: `em` padding relative to inherited font-size. Fix: fixed `pb-6 -mb-6`.
+- Lint: 0/0. Dev server healthy.

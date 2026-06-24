@@ -103,7 +103,7 @@ export function SiteFooter() {
             <span className="hidden text-brand/60 sm:inline">/</span>
             <span>est. 2025</span>
             <span className="hidden text-brand/60 sm:inline">/</span>
-            <span>Jakarta · ID</span>
+            <span>Java · ID</span>
             <span className="hidden text-brand/60 sm:inline">/</span>
             <span>built lightweight</span>
           </div>

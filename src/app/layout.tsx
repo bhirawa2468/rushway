@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
 });
 
 const instrumentSerif = Instrument_Serif({
