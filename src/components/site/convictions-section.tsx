@@ -55,7 +55,7 @@ export function ConvictionsSection() {
                 {c.n}
               </span>
               <span className="font-mono text-brand opacity-0 transition-opacity group-hover:opacity-100">
-                ✳
+                ✦
               </span>
             </div>
             <h3 className="mt-6 font-display text-xl font-semibold tracking-tight sm:text-2xl">

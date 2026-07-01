@@ -47,80 +47,81 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* GUBIK — lightweight, character-driven palette
-   warm paper + ink + a single burnt-amber accent.
-   No indigo/blue. Light-first, dark aware. */
+/* RUSHWAY — cosmic / spatial identity.
+   Deep-space navy + celestial light-purple + starlight white.
+   Dark-first (space is dark); light variant = daylit star-chart. */
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.965 0.006 85);      /* warm paper */
-  --foreground: oklch(0.205 0.008 55);      /* near-black ink */
-  --card: oklch(0.985 0.004 85);
-  --card-foreground: oklch(0.205 0.008 55);
-  --popover: oklch(0.985 0.004 85);
-  --popover-foreground: oklch(0.205 0.008 55);
-  --primary: oklch(0.205 0.008 55);
-  --primary-foreground: oklch(0.965 0.006 85);
-  --secondary: oklch(0.93 0.005 85);
-  --secondary-foreground: oklch(0.205 0.008 55);
-  --muted: oklch(0.93 0.005 85);
-  --muted-foreground: oklch(0.5 0.012 60);
-  --accent: oklch(0.93 0.005 85);
-  --accent-foreground: oklch(0.205 0.008 55);
-  --brand: oklch(0.62 0.19 40);             /* burnt amber */
-  --brand-foreground: oklch(0.985 0.004 85);
+  --background: oklch(0.975 0.008 290);      /* pale lavender star-chart */
+  --foreground: oklch(0.16 0.02 280);        /* deep space ink */
+  --card: oklch(0.99 0.004 290);
+  --card-foreground: oklch(0.16 0.02 280);
+  --popover: oklch(0.99 0.004 290);
+  --popover-foreground: oklch(0.16 0.02 280);
+  --primary: oklch(0.16 0.02 280);
+  --primary-foreground: oklch(0.975 0.008 290);
+  --secondary: oklch(0.94 0.012 285);
+  --secondary-foreground: oklch(0.16 0.02 280);
+  --muted: oklch(0.94 0.012 285);
+  --muted-foreground: oklch(0.48 0.03 285);
+  --accent: oklch(0.94 0.012 285);
+  --accent-foreground: oklch(0.16 0.02 280);
+  --brand: oklch(0.58 0.18 295);             /* celestial purple */
+  --brand-foreground: oklch(0.99 0.004 290);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.006 80);
-  --input: oklch(0.88 0.006 80);
-  --ring: oklch(0.62 0.19 40);
-  --chart-1: oklch(0.62 0.19 40);
-  --chart-2: oklch(0.55 0.12 160);
-  --chart-3: oklch(0.45 0.08 240);
-  --chart-4: oklch(0.7 0.15 75);
-  --chart-5: oklch(0.5 0.14 320);
-  --sidebar: oklch(0.97 0.005 85);
-  --sidebar-foreground: oklch(0.205 0.008 55);
-  --sidebar-primary: oklch(0.205 0.008 55);
-  --sidebar-primary-foreground: oklch(0.965 0.006 85);
-  --sidebar-accent: oklch(0.93 0.005 85);
-  --sidebar-accent-foreground: oklch(0.205 0.008 55);
-  --sidebar-border: oklch(0.88 0.006 80);
-  --sidebar-ring: oklch(0.62 0.19 40);
+  --border: oklch(0.88 0.015 285);
+  --input: oklch(0.88 0.015 285);
+  --ring: oklch(0.58 0.18 295);
+  --chart-1: oklch(0.58 0.18 295);
+  --chart-2: oklch(0.6 0.14 230);
+  --chart-3: oklch(0.55 0.12 200);
+  --chart-4: oklch(0.7 0.16 320);
+  --chart-5: oklch(0.65 0.15 260);
+  --sidebar: oklch(0.97 0.008 290);
+  --sidebar-foreground: oklch(0.16 0.02 280);
+  --sidebar-primary: oklch(0.16 0.02 280);
+  --sidebar-primary-foreground: oklch(0.975 0.008 290);
+  --sidebar-accent: oklch(0.94 0.012 285);
+  --sidebar-accent-foreground: oklch(0.16 0.02 280);
+  --sidebar-border: oklch(0.88 0.015 285);
+  --sidebar-ring: oklch(0.58 0.18 295);
 }
 
+/* Cosmic dark — deep space (default theme). */
 .dark {
-  --background: oklch(0.165 0.006 60);      /* warm near-black */
-  --foreground: oklch(0.955 0.006 85);
-  --card: oklch(0.205 0.006 60);
-  --card-foreground: oklch(0.955 0.006 85);
-  --popover: oklch(0.205 0.006 60);
-  --popover-foreground: oklch(0.955 0.006 85);
-  --primary: oklch(0.955 0.006 85);
-  --primary-foreground: oklch(0.165 0.006 60);
-  --secondary: oklch(0.255 0.006 60);
-  --secondary-foreground: oklch(0.955 0.006 85);
-  --muted: oklch(0.255 0.006 60);
-  --muted-foreground: oklch(0.68 0.01 70);
-  --accent: oklch(0.255 0.006 60);
-  --accent-foreground: oklch(0.955 0.006 85);
-  --brand: oklch(0.7 0.17 45);              /* brighter amber for dark */
-  --brand-foreground: oklch(0.16 0.006 60);
+  --background: oklch(0.14 0.022 280);       /* deep space navy #0A0A1A */
+  --foreground: oklch(0.97 0.005 290);      /* starlight white */
+  --card: oklch(0.185 0.025 280);           /* lifted navy panel */
+  --card-foreground: oklch(0.97 0.005 290);
+  --popover: oklch(0.185 0.025 280);
+  --popover-foreground: oklch(0.97 0.005 290);
+  --primary: oklch(0.97 0.005 290);
+  --primary-foreground: oklch(0.14 0.022 280);
+  --secondary: oklch(0.235 0.028 280);
+  --secondary-foreground: oklch(0.97 0.005 290);
+  --muted: oklch(0.235 0.028 280);
+  --muted-foreground: oklch(0.68 0.03 285); /* lavender dust */
+  --accent: oklch(0.235 0.028 280);
+  --accent-foreground: oklch(0.97 0.005 290);
+  --brand: oklch(0.74 0.16 295);            /* celestial purple #A78BFA */
+  --brand-foreground: oklch(0.14 0.022 280);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.17 45);
-  --chart-1: oklch(0.7 0.17 45);
-  --chart-2: oklch(0.6 0.12 160);
-  --chart-3: oklch(0.6 0.1 240);
-  --chart-4: oklch(0.72 0.15 75);
-  --chart-5: oklch(0.6 0.16 320);
-  --sidebar: oklch(0.205 0.006 60);
-  --sidebar-foreground: oklch(0.955 0.006 85);
-  --sidebar-primary: oklch(0.955 0.006 85);
-  --sidebar-primary-foreground: oklch(0.205 0.006 60);
-  --sidebar-accent: oklch(0.255 0.006 60);
-  --sidebar-accent-foreground: oklch(0.955 0.006 85);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.7 0.17 45);
+  --border: oklch(0.7 0.05 290 / 16%);
+  --input: oklch(0.7 0.05 290 / 18%);
+  --ring: oklch(0.74 0.16 295);
+  --chart-1: oklch(0.74 0.16 295);
+  --chart-2: oklch(0.66 0.14 230);
+  --chart-3: oklch(0.62 0.13 200);
+  --chart-4: oklch(0.74 0.16 320);
+  --chart-5: oklch(0.7 0.15 260);
+  --sidebar: oklch(0.185 0.025 280);
+  --sidebar-foreground: oklch(0.97 0.005 290);
+  --sidebar-primary: oklch(0.97 0.005 290);
+  --sidebar-primary-foreground: oklch(0.14 0.022 280);
+  --sidebar-accent: oklch(0.235 0.028 280);
+  --sidebar-accent-foreground: oklch(0.97 0.005 290);
+  --sidebar-border: oklch(0.7 0.05 290 / 16%);
+  --sidebar-ring: oklch(0.74 0.16 295);
 }
 
 @layer base {
@@ -156,22 +157,37 @@
   font-style: italic;
 }
 
-/* Subtle paper grain — character without weight */
-.bg-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+/* Starfield — scattered points of starlight (cosmic texture). */
+.bg-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='63.4' cy='185.8' r='0.6' fill='%23ffffff' opacity='0.26'/%3E%3Ccircle cx='199.3' cy='131.1' r='0.6' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='195.2' cy='301.9' r='1.1' fill='%23ffffff' opacity='0.36'/%3E%3Ccircle cx='179.6' cy='100.7' r='1.1' fill='%23ffffff' opacity='0.39'/%3E%3Ccircle cx='177.2' cy='381.9' r='0.6' fill='%23ffffff' opacity='0.78'/%3E%3Ccircle cx='331.1' cy='340.4' r='0.6' fill='%23ffffff' opacity='0.76'/%3E%3Ccircle cx='192.1' cy='267.6' r='0.6' fill='%23ffffff' opacity='0.74'/%3E%3Ccircle cx='273.6' cy='173.4' r='0.6' fill='%23ffffff' opacity='0.63'/%3E%3Ccircle cx='274.5' cy='275.1' r='0.6' fill='%23ffffff' opacity='0.70'/%3E%3Ccircle cx='367.5' cy='152.9' r='0.6' fill='%23ffffff' opacity='0.58'/%3E%3Ccircle cx='355.2' cy='172.3' r='0.6' fill='%23ffffff' opacity='0.28'/%3E%3Ccircle cx='291.9' cy='372.7' r='0.6' fill='%23ffffff' opacity='0.57'/%3E%3Ccircle cx='172.6' cy='23.4' r='0.6' fill='%23ffffff' opacity='0.27'/%3E%3Ccircle cx='288.7' cy='245.3' r='0.6' fill='%23ffffff' opacity='0.64'/%3E%3Ccircle cx='250.1' cy='100.0' r='0.6' fill='%23ffffff' opacity='0.72'/%3E%3Ccircle cx='274.0' cy='145.8' r='0.6' fill='%23ffffff' opacity='0.74'/%3E%3Ccircle cx='340.7' cy='259.0' r='0.6' fill='%23ffffff' opacity='0.44'/%3E%3Ccircle cx='15.7' cy='123.6' r='0.6' fill='%23ffffff' opacity='0.42'/%3E%3Ccircle cx='138.3' cy='386.7' r='1.1' fill='%23ffffff' opacity='0.70'/%3E%3Ccircle cx='377.9' cy='80.1' r='0.6' fill='%23ffffff' opacity='0.57'/%3E%3Ccircle cx='255.3' cy='310.2' r='0.6' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='32.3' cy='212.7' r='0.6' fill='%23ffffff' opacity='0.52'/%3E%3Ccircle cx='266.9' cy='375.3' r='0.6' fill='%23ffffff' opacity='0.32'/%3E%3Ccircle cx='35.7' cy='126.4' r='0.6' fill='%23ffffff' opacity='0.50'/%3E%3Ccircle cx='222.6' cy='290.6' r='0.6' fill='%23ffffff' opacity='0.56'/%3E%3Ccircle cx='274.5' cy='211.3' r='0.6' fill='%23ffffff' opacity='0.60'/%3E%3Ccircle cx='23.5' cy='238.9' r='0.6' fill='%23ffffff' opacity='0.51'/%3E%3Ccircle cx='175.8' cy='87.1' r='0.6' fill='%23ffffff' opacity='0.65'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-repeat: repeat;
 }
 
-/* Lightweight blueprint grid */
+/* Nebula glow — soft celestial radial behind hero/sections. */
+.bg-nebula {
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 10%, color-mix(in oklch, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 85% 25%, color-mix(in oklch, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, color-mix(in oklch, var(--brand) 12%, transparent), transparent 70%);
+}
+
+/* Celestial coordinate grid (replaces blueprint grid). */
 .bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklch, var(--brand) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--brand) 14%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .bg-grid-fade {
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+/* Subtle paper grain — kept for fine texture (very low opacity). */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 /* Marquee — horizontal looping ribbon */
@@ -184,6 +200,11 @@
 .marquee-pause:hover .animate-marquee,
 .marquee-pause:hover .animate-marquee-rev {
   animation-play-state: paused;
+}
+
+/* Twinkle — gentle star pulse. */
+.animate-twinkle {
+  animation: gubik-twinkle 4s ease-in-out infinite;
 }
 
 /* Blinking terminal cursor */
@@ -212,10 +233,15 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+@keyframes gubik-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-rev,
+  .animate-twinkle,
   .cursor-blink::after {
     animation: none !important;
   }

@@ -1,51 +1,68 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1a1714" stroke-opacity="0.06" stroke-width="1"/>
+    <!-- nebula glow -->
+    <radialGradient id="neb1" cx="20%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb2" cx="85%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <!-- star tile -->
+    <pattern id="stars" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="30" r="0.8" fill="#fff" opacity="0.5"/>
+      <circle cx="70" cy="15" r="0.6" fill="#fff" opacity="0.3"/>
+      <circle cx="95" cy="65" r="1.0" fill="#fff" opacity="0.55"/>
+      <circle cx="40" cy="80" r="0.6" fill="#fff" opacity="0.35"/>
+      <circle cx="60" cy="105" r="0.8" fill="#fff" opacity="0.45"/>
+      <circle cx="105" cy="100" r="0.6" fill="#fff" opacity="0.3"/>
+      <circle cx="15" cy="95" r="0.6" fill="#fff" opacity="0.4"/>
     </pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#F5F2EB" stop-opacity="1"/>
-    </linearGradient>
   </defs>
 
-  <!-- paper -->
-  <rect width="1200" height="630" fill="#F5F2EB"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#fade)" opacity="0.5"/>
+  <!-- deep space background -->
+  <rect width="1200" height="630" fill="#0A0A1A"/>
+  <rect width="1200" height="630" fill="url(#stars)"/>
+  <rect width="1200" height="630" fill="url(#neb1)"/>
+  <rect width="1200" height="630" fill="url(#neb2)"/>
 
   <!-- top bar -->
-  <rect x="0" y="0" width="1200" height="2" fill="#1a1714"/>
-  <g font-family="'JetBrains Mono','Courier New',monospace" font-size="15" letter-spacing="2" fill="#6b6358">
-    <text x="64" y="58">GUBIK®</text>
-    <text x="200" y="58">EST. 2025</text>
-    <text x="360" y="58">PRODUCT &amp; UI DESIGN STUDIO</text>
-    <text x="760" y="58">JAVA · ID</text>
-    <circle cx="1100" cy="53" r="5" fill="#E8552B"/>
-    <text x="1118" y="58" fill="#E8552B">OPEN</text>
+  <rect x="0" y="0" width="1200" height="2" fill="#A78BFA" opacity="0.6"/>
+  <g font-family="'JetBrains Mono','Courier New',monospace" font-size="15" letter-spacing="2" fill="#A78BFA" opacity="0.85">
+    <text x="64" y="58">RUSHWAY®</text>
+    <text x="220" y="58">EST. 2025</text>
+    <text x="380" y="58">PRODUCT &amp; UI DESIGN STUDIO</text>
+    <text x="780" y="58">JAVA · ID</text>
+    <circle cx="1100" cy="53" r="5" fill="#A78BFA"/>
+    <text x="1118" y="58">ACCEPTING</text>
   </g>
 
-  <!-- wordmark -->
-  <text x="64" y="150" font-size="28" font-weight="700" fill="#1a1714" letter-spacing="-0.5">GUBIK<tspan fill="#E8552B">®</tspan></text>
+  <!-- logo mark (top-left, above headline) -->
+  <g transform="translate(64,110)">
+    <path d="M 20 6 A 14 14 0 1 0 20 34" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M 20 0.5 L 21.5 5.5 L 26.5 7 L 21.5 8.5 L 20 13.5 L 18.5 8.5 L 13.5 7 L 18.5 5.5 Z" fill="#A78BFA"/>
+    <circle cx="20" cy="37" r="1.6" fill="#A78BFA"/>
+  </g>
 
   <!-- headline -->
-  <text x="60" y="300" font-size="104" font-weight="800" fill="#1a1714" letter-spacing="-3">Lightweight</text>
-  <text x="60" y="404" font-size="104" font-weight="800" fill="#1a1714" letter-spacing="-3">Product</text>
-  <text x="60" y="508" font-size="104" font-weight="800" fill="#1a1714" letter-spacing="-3">Interfaces<tspan font-style="italic" font-weight="400" fill="#E8552B">.</tspan></text>
+  <text x="60" y="300" font-size="104" font-weight="800" fill="#FFFFFF" letter-spacing="-3">Lightweight</text>
+  <text x="60" y="404" font-size="104" font-weight="800" fill="#FFFFFF" letter-spacing="-3">Product</text>
+  <text x="60" y="508" font-size="104" font-weight="800" fill="#FFFFFF" letter-spacing="-3">Interfaces<tspan font-style="italic" font-weight="400" fill="#A78BFA">.</tspan></text>
 
-  <!-- right ascii card -->
-  <g transform="translate(820,210)" font-family="'JetBrains Mono','Courier New',monospace" font-size="15" fill="#1a1714">
-    <rect x="0" y="0" width="320" height="220" fill="#ffffff" fill-opacity="0.6" stroke="#1a1714" stroke-opacity="0.15" rx="14"/>
-    <text x="20" y="34" font-size="11" letter-spacing="2" fill="#6b6358">STUDIO.SPEC</text>
-    <text x="20" y="70" xml:space="preserve">┌─ gubik ─────────────┐</text>
-    <text x="20" y="94" xml:space="preserve">│  product + ui design │</text>
-    <text x="20" y="118" xml:space="preserve">│  lightweight tech    │</text>
-    <text x="20" y="142" xml:space="preserve">│  clear flow          │</text>
-    <text x="20" y="166" xml:space="preserve">│  est. 2025   [ID]    │</text>
-    <text x="20" y="190" xml:space="preserve">└─────────────────────┘</text>
+  <!-- right side spec card -->
+  <g transform="translate(820,210)" font-family="'JetBrains Mono','Courier New',monospace" font-size="15" fill="#FFFFFF">
+    <rect x="0" y="0" width="320" height="220" fill="#FFFFFF" fill-opacity="0.04" stroke="#A78BFA" stroke-opacity="0.3" rx="14"/>
+    <text x="20" y="34" font-size="11" letter-spacing="2" fill="#A78BFA">RUSHWAY.SPEC</text>
+    <text x="20" y="70" xml:space="preserve">┌─ rushway ─────────────┐</text>
+    <text x="20" y="94" xml:space="preserve">│  product + ui design   │</text>
+    <text x="20" y="118" xml:space="preserve">│  lightweight tech      │</text>
+    <text x="20" y="142" xml:space="preserve">│  clear flow            │</text>
+    <text x="20" y="166" xml:space="preserve">│  est. 2025   [JAVA]    │</text>
+    <text x="20" y="190" xml:space="preserve">└───────────────────────┘</text>
   </g>
 
   <!-- tagline -->
-  <text x="64" y="586" font-size="22" font-weight="600" fill="#1a1714">Strong visual. <tspan fill="#E8552B">Light code.</tspan> Clear flow.</text>
-  <text x="1136" y="586" text-anchor="end" font-family="'JetBrains Mono','Courier New',monospace" font-size="14" letter-spacing="1.5" fill="#6b6358">gubik.studio</text>
+  <text x="64" y="586" font-size="22" font-weight="600" fill="#FFFFFF">Strong visual. <tspan fill="#A78BFA">Light code.</tspan> Clear flow.</text>
+  <text x="1136" y="586" text-anchor="end" font-family="'JetBrains Mono','Courier New',monospace" font-size="14" letter-spacing="1.5" fill="#A78BFA" opacity="0.85">rushway.space</text>
 </svg>

@@ -72,3 +72,29 @@ Stage Summary:
 - Root cause of marquee failure: Tailwind 4 `@layer utilities` tree-shaking. Fix: plain CSS for custom classes.
 - Root cause of headline clip: `em` padding relative to inherited font-size. Fix: fixed `pb-6 -mb-6`.
 - Lint: 0/0. Dev server healthy.
+
+---
+Task ID: 4
+Agent: main (Z.ai Code)
+Task: Rebrand to RUSHWAY with cosmic/spatial visual direction per logo+palette images. Email → hello@rushway.space. New color scheme (deep navy + celestial purple + white). Choose more suitable cosmic typography. Keep all layout + sections intact.
+
+Work Log:
+- Analyzed uploaded logo/palette images via VLM: brand = RUSHWAY, tagline "SPACE TO RUSH FORWARD", logo = open circle (orbit) + 4-pointed star (top) + dot (bottom), palette = deep navy #0A0A1A + celestial light-purple #A78BFA + white #FFFFFF. Vibe = cosmic/spatial/premium/minimalist.
+- Created RushwayMark SVG component (open orbit ring + 4-pointed star + dot) — used in header (rotates on hover), hero principle strip (twinkles), footer.
+- Updated layout.tsx: swapped Space Grotesk → Sora (display, 400-800, geometric/orbital cosmic feel); kept Inter (body), JetBrains Mono 500+ (labels), Instrument Serif italic (celestial-cartography accents). Set defaultTheme="dark" (space is dark), enableSystem=false, className="dark" on <html>. Updated all metadata to RUSHWAY / rushway.space.
+- Rewrote globals.css palette: light variant = pale lavender star-chart; dark (default) = deep-space navy bg, lifted navy cards, starlight white text, celestial purple brand #A78BFA, lavender-dust muted. Added cosmic utilities: .bg-stars (SVG starfield tile, 28 stars), .bg-nebula (soft purple radial glows), .animate-twinkle, recolored .bg-grid to purple-tinted celestial coordinate grid.
+- Rebranded all components GUBIK → RUSHWAY: header wordmark + mobile sheet, hero status bar, studio narrative ("RUSHWAY began with..."), footer (wordmark, giant "RUSHWAY.", bottom bar ©), contact API log label.
+- Updated email everywhere: hello@gubik.studio → hello@rushway.space (contact section direct link + socials card + footer connect column). Updated socials @gubik.studio → @rushway.space, /gubik → /rushway.
+- Swapped the amber 6-pointed ✳ glyph → celestial 4-pointed ✦ star throughout (hero ticker, approach pillars + steps, convictions, footer marquee, ascii Spark).
+- Added cosmic visuals: hero gets starfield(opacity-90) + nebula(opacity-80) + grid + grain layered backdrops; page-level fixed starfield(opacity-40) + nebula(opacity-50) behind everything so the cosmic theme carries through ALL sections (not just hero). Hero principle strip now centers the RushwayMark (twinkling) above "Strong visual. Light code. Clear flow." with "Space to rush forward" mono caption.
+- Regenerated favicon.svg (navy rounded square + purple open-orbit/star/dot mark) and OG image (deep navy + starfield + nebula + RUSHWAY mark + headline + ASCII spec card + rushway.space).
+- Fixed mobile horizontal overflow (marquee intrinsic width measured on body): added overflow-x-hidden to the root page wrapper. Verified no overflow on 390px + 1440px, marquee still animating.
+- Verified with Agent Browser + VLM: dark cosmic theme is default, no GUBIK remnants (programmatic check), email correct, RUSHWAY logo mark present in header/footer/principle strip, giant footer wordmark "RUSHWAY.", cosmic starfield+nebula visible across hero AND work section, typography readable (not thin), no contrast issues, no overflow, no errors. Contact form submits → toast "Note sent" + button updates; API validation intact (200 valid / 422 invalid). Lint 0/0.
+
+Stage Summary:
+- Rebrand complete: GUBIK → RUSHWAY, cosmic/spatial identity live. Layout + all 8 sections preserved (hero, work, studio, approach, expertise, convictions, notes, contact).
+- Palette: deep-space navy (#0A0A1A) + celestial purple (#A78BFA) + starlight white. Dark-first (default).
+- Typography: Sora (display) + Inter (body) + JetBrains Mono 500+ (labels) + Instrument Serif italic (accents).
+- Cosmic texture: starfield + nebula glow + purple celestial grid, page-wide.
+- Email: hello@rushway.space. Brand tagline: "Space to rush forward."
+- Lint: 0/0. Dev server healthy on :3000.

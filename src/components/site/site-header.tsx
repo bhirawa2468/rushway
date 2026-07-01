@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Menu, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RushwayMark } from "@/components/site/rushway-mark";
 import {
   Sheet,
   SheetContent,
@@ -70,11 +71,12 @@ export function SiteHeader() {
         {/* Wordmark */}
         <Link
           href="#top"
-          className="group flex items-baseline gap-1.5"
-          aria-label="GUBIK home"
+          className="group flex items-center gap-2"
+          aria-label="RUSHWAY home"
         >
-          <span className="font-display text-2xl font-bold tracking-tight">
-            GUBIK
+          <RushwayMark size={22} className="transition-transform duration-500 group-hover:rotate-[18deg]" />
+          <span className="font-display text-xl font-bold tracking-tight">
+            RUSHWAY
           </span>
           <span className="font-mono text-[10px] font-medium text-brand">®</span>
         </Link>
@@ -124,7 +126,7 @@ export function SiteHeader() {
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-xl font-bold">GUBIK®</span>
+                  <span className="font-display text-xl font-bold">RUSHWAY®</span>
                   <SheetClose asChild>
                     <button
                       aria-label="Close menu"

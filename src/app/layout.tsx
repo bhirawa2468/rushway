@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Sora, Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/site/theme-provider";
 
-const spaceGrotesk = Space_Grotesk({
+const sora = Sora({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const inter = Inter({
@@ -34,36 +34,36 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gubik.studio"),
-  title: "GUBIK® — Lightweight Product Interfaces",
+  metadataBase: new URL("https://rushway.space"),
+  title: "RUSHWAY® — Lightweight Product Interfaces",
   description:
-    "Product & UI Design Studio for SaaS, apps, and interactive stories. Strong visual, light code, clear flow.",
+    "Product & UI Design Studio for SaaS, apps, and interactive stories. Space to rush forward — strong visual, light code, clear flow.",
   keywords: [
-    "GUBIK",
+    "RUSHWAY",
     "Product Design",
     "UI Design",
     "SaaS Design",
     "Front-end",
     "Design Studio",
     "Lightweight Interfaces",
-    "Indonesia Design Studio",
+    "Cosmic Design Studio",
   ],
-  authors: [{ name: "GUBIK Studio" }],
+  authors: [{ name: "RUSHWAY" }],
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "GUBIK® — Lightweight Product Interfaces",
+    title: "RUSHWAY® — Lightweight Product Interfaces",
     description:
-      "Product & UI Design Studio for SaaS, apps, and interactive stories. Strong visual, light code, clear flow.",
-    siteName: "GUBIK®",
+      "Product & UI Design Studio for SaaS, apps, and interactive stories. Space to rush forward.",
+    siteName: "RUSHWAY®",
     type: "website",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GUBIK® — Lightweight Product Interfaces",
+    title: "RUSHWAY® — Lightweight Product Interfaces",
     description:
       "Product & UI Design Studio for SaaS, apps, and interactive stories.",
     images: ["/og.png"],
@@ -76,14 +76,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}

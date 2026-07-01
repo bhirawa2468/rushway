@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   }
 
   // Lightweight by design: no DB. In production this would forward to email/CRM.
-  console.log("[GUBIK] new project inquiry:", {
+  console.log("[RUSHWAY] new project inquiry:", {
     name: parsed.data.name,
     email: parsed.data.email,
     type: parsed.data.type,

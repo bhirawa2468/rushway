@@ -5,9 +5,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Marquee } from "@/components/site/marquee";
+import { RushwayMark } from "@/components/site/rushway-mark";
 
 const STATUS_ITEMS = [
-  "GUBIK®",
+  "RUSHWAY®",
   "EST. 2025",
   "PRODUCT & UI DESIGN STUDIO",
   "JAVA · ID",
@@ -32,10 +33,14 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function HeroSection() {
   return (
     <section id="top" className="relative overflow-hidden pt-16">
-      {/* Faded blueprint grid backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-grid-fade opacity-60" />
-      {/* Paper grain */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.04]" />
+      {/* Deep-space starfield backdrop */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-stars opacity-90" />
+      {/* Nebula glow */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-nebula opacity-80" />
+      {/* Faded celestial coordinate grid */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-grid-fade opacity-50" />
+      {/* Fine grain texture */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.03]" />
 
       {/* Status bar */}
       <div className="border-b border-border">
@@ -180,7 +185,7 @@ export function HeroSection() {
               <span className="px-6 font-mono text-xs uppercase tracking-[0.2em]">
                 {t}
               </span>
-              <span className="text-brand">{i % 2 === 0 ? "✳" : "→"}</span>
+              <span className="text-brand">{i % 2 === 0 ? "✦" : "→"}</span>
             </div>
           ))}
         </Marquee>
@@ -188,16 +193,22 @@ export function HeroSection() {
 
       {/* Principle strip */}
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease }}
-          className="text-center font-display text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl md:text-4xl"
+          className="flex flex-col items-center gap-4 text-center"
         >
-          Strong visual. <span className="text-brand">Light code.</span> Clear
-          flow.
-        </motion.p>
+          <RushwayMark size={28} className="animate-twinkle" />
+          <p className="font-display text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl md:text-4xl">
+            Strong visual. <span className="text-brand">Light code.</span> Clear
+            flow.
+          </p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+            Space to rush forward
+          </p>
+        </motion.div>
       </div>
     </section>
   );

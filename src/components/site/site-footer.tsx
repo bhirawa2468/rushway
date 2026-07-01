@@ -2,6 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { Marquee } from "@/components/site/marquee";
+import { RushwayMark } from "@/components/site/rushway-mark";
 
 const COLS = [
   {
@@ -17,7 +18,7 @@ const COLS = [
     title: "connect",
     links: [
       { label: "Say hello", href: "#contact" },
-      { label: "hello@gubik.studio", href: "mailto:hello@gubik.studio" },
+      { label: "hello@rushway.space", href: "mailto:hello@rushway.space" },
       { label: "Instagram", href: "#" },
       { label: "Dribbble", href: "#" },
     ],
@@ -35,14 +36,14 @@ export function SiteFooter() {
             "Light code",
             "Clear flow",
             "Lightweight product interfaces",
-            "Character-driven",
+            "Space to rush forward",
           ].map((t) => (
             <span
               key={t}
               className="flex items-center gap-3 px-6 font-display text-xl font-medium text-muted-foreground sm:text-2xl"
             >
               {t}
-              <span className="text-brand">✳</span>
+              <span className="text-brand">✦</span>
             </span>
           ))}
         </Marquee>
@@ -52,15 +53,16 @@ export function SiteFooter() {
         {/* Columns */}
         <div className="grid grid-cols-2 gap-8 py-12 sm:grid-cols-4 sm:py-16">
           <div className="col-span-2 sm:col-span-2">
-            <Link href="#top" className="flex items-baseline gap-1.5">
+            <Link href="#top" className="flex items-center gap-2">
+              <RushwayMark size={26} />
               <span className="font-display text-3xl font-bold tracking-tight">
-                GUBIK
+                RUSHWAY
               </span>
               <span className="font-mono text-xs text-brand">®</span>
             </Link>
             <p className="mt-4 max-w-xs text-pretty text-sm leading-relaxed text-muted-foreground">
               Product &amp; UI Design Studio for SaaS, apps, and interactive
-              stories. Lightweight by default.
+              stories. Lightweight by default — space to rush forward.
             </p>
             <p className="mt-5 font-display text-sm font-medium">
               Strong visual. <span className="text-brand">Light code.</span>{" "}
@@ -92,14 +94,14 @@ export function SiteFooter() {
         {/* Giant wordmark */}
         <div className="relative select-none border-t border-border pt-8">
           <h2 className="font-display text-[22vw] font-bold leading-[0.8] tracking-[-0.04em] text-foreground/90 sm:text-[18vw] lg:text-[15rem]">
-            GUBIK<span className="text-brand">.</span>
+            RUSHWAY<span className="text-brand">.</span>
           </h2>
         </div>
 
         {/* Bottom bar */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-border py-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            <span>© {new Date().getFullYear()} GUBIK®</span>
+            <span>© {new Date().getFullYear()} RUSHWAY®</span>
             <span className="hidden text-brand/60 sm:inline">/</span>
             <span>est. 2025</span>
             <span className="hidden text-brand/60 sm:inline">/</span>

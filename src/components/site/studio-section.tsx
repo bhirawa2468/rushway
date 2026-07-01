@@ -52,7 +52,7 @@ export function StudioSection() {
         <div className="lg:col-span-8">
           <Reveal as="div">
             <p className="text-pretty font-display text-2xl font-medium leading-[1.25] tracking-tight text-balance sm:text-3xl">
-              GUBIK began with a quiet frustration — most interfaces today are{" "}
+              RUSHWAY began with a quiet frustration — most interfaces today are{" "}
               <span className="text-brand">heavy</span>, over-decorated, and slow
               to load, yet still somehow forgettable.
             </p>

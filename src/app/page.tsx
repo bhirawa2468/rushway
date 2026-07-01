@@ -11,7 +11,10 @@ import { ContactSection } from "@/components/site/contact-section";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-background">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-background">
+      {/* Cosmic backdrop: faint starfield across the whole page */}
+      <div className="pointer-events-none fixed inset-0 -z-20 bg-stars opacity-40" />
+      <div className="pointer-events-none fixed inset-0 -z-20 bg-nebula opacity-50" />
       <SiteHeader />
       <main className="flex-1">
         <HeroSection />

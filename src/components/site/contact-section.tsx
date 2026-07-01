@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
 const TYPES = ["SaaS / App", "Landing Page", "Interactive Story", "Design System", "Just saying hi"];
 
 const SOCIALS = [
-  { label: "Email", value: "hello@gubik.studio", href: "mailto:hello@gubik.studio" },
-  { label: "Instagram", value: "@gubik.studio", href: "#" },
-  { label: "Dribbble", value: "/gubik", href: "#" },
-  { label: "Read.cv", value: "/gubik", href: "#" },
+  { label: "Email", value: "hello@rushway.space", href: "mailto:hello@rushway.space" },
+  { label: "Instagram", value: "@rushway.space", href: "#" },
+  { label: "Dribbble", value: "/rushway", href: "#" },
+  { label: "Read.cv", value: "/rushway", href: "#" },
 ];
 
 export function ContactSection() {
@@ -78,10 +78,10 @@ export function ContactSection() {
               write directly
             </p>
             <a
-              href="mailto:hello@gubik.studio"
+              href="mailto:hello@rushway.space"
               className="group mt-3 inline-flex items-baseline gap-2 font-display text-2xl font-semibold tracking-tight transition-colors hover:text-brand sm:text-3xl"
             >
-              hello@gubik.studio
+              hello@rushway.space
               <ArrowUpRight className="size-5 translate-y-0.5 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
             </a>
           </Reveal>

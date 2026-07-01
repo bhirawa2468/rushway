@@ -7,7 +7,7 @@ const PILLARS = [
     index: "01",
     title: "Mood & Narrative",
     body: "Every product has a world. We find it before we draw a single screen — tone, character, the feeling it should leave behind.",
-    art: `✳`,
+    art: `✦`,
   },
   {
     index: "02",
@@ -112,7 +112,7 @@ export function ApproachSection() {
                 {s.n}
               </span>
               <span className="font-mono text-brand opacity-0 transition-opacity group-hover:opacity-100">
-                ✳
+                ✦
               </span>
             </div>
             <h3 className="mt-5 font-display text-lg font-semibold tracking-tight sm:text-xl">

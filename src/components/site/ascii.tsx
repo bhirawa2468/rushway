@@ -37,7 +37,7 @@ export function Spark({ className }: { className?: string }) {
       aria-hidden
       className={cn("inline-block select-none font-mono leading-none text-brand", className)}
     >
-      ✳
+      ✦
     </span>
   );
 }
