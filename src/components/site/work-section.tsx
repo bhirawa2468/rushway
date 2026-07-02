@@ -45,16 +45,7 @@ const WORK = [
 export function WorkSection() {
   return (
     <Section id="work" className="relative border-t border-border">
-      {/* Starless clearing — solid navy hides stars across the whole section,
-          fading at the bottom to blend back into the starfield at Studio. */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(to bottom, var(--background) 0%, var(--background) 88%, color-mix(in oklch, var(--background) 0%, transparent) 100%)",
-        }}
-      />
-      {/* Soft nebula glow on top of the clearing */}
+      {/* Soft nebula glow (no stars here — starfield is hero-only) */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-nebula opacity-90" />
 
       <SectionLabel index="01">Selected Work</SectionLabel>

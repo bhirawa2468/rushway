@@ -40,7 +40,7 @@ const CFG = {
   starTwinkleMax: 0.006,
   purpleStarRatio: 0.12,
   // Comets (shooting stars) — tuned for clear visibility
-  cometAngle: Math.PI / 5.5, // ~33° diagonal
+  cometAngle: Math.PI / 5.5,
   cometSpeedMin: 4,
   cometSpeedMax: 7,
   cometLenMin: 120,
@@ -63,7 +63,8 @@ const sinA = Math.sin(CFG.cometAngle);
 
 /**
  * Cosmic canvas backdrop: twinkling starfield + comets (shooting stars) + drifting nebulae.
- * Renders fixed behind everything (z-index handled by parent stacking).
+ * Rendered absolutely inside its parent (the hero section) — stars/comets/nebulae
+ * are scoped to the hero only, keeping other sections clean and dynamic.
  * Respects prefers-reduced-motion (renders static stars + nebulae, no comets).
  */
 export function StarfieldCanvas({ className }: { className?: string }) {
@@ -88,25 +89,26 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     let rafId = 0;
     let cometTimer: ReturnType<typeof setTimeout> | null = null;
     let running = true;
+    let W = 0;
+    let H = 0;
 
     function resize() {
-      if (!canvas) return;
+      if (!canvas || !ctx) return;
+      const parent = canvas.parentElement;
+      W = parent ? parent.clientWidth : canvas.clientWidth;
+      H = parent ? parent.clientHeight : canvas.clientHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
-      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function initStars() {
       stars = [];
-      const w = window.innerWidth;
-      const h = window.innerHeight;
       for (let i = 0; i < CFG.starCount; i++) {
         stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
+          x: Math.random() * W,
+          y: Math.random() * H,
           r:
             CFG.starRadiusMin +
             Math.random() * (CFG.starRadiusMax - CFG.starRadiusMin),
@@ -124,9 +126,6 @@ export function StarfieldCanvas({ className }: { className?: string }) {
 
     function initNebulae() {
       nebulae = [];
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      // Four soft nebula clouds — artistic placement.
       const layout = [
         { x: 0.18, y: 0.12, r: 0.42 },
         { x: 0.82, y: 0.22, r: 0.36 },
@@ -135,9 +134,9 @@ export function StarfieldCanvas({ className }: { className?: string }) {
       ];
       for (const l of layout) {
         nebulae.push({
-          x: l.x * w,
-          y: l.y * h,
-          r: l.r * Math.min(w, h),
+          x: l.x * W,
+          y: l.y * H,
+          r: l.r * Math.min(W, H),
           drift: 0.0006 + Math.random() * 0.0008,
           phase: Math.random() * Math.PI * 2,
         });
@@ -146,9 +145,8 @@ export function StarfieldCanvas({ className }: { className?: string }) {
 
     function spawnComet() {
       if (comets.length >= CFG.cometMaxActive) return;
-      const w = window.innerWidth;
       comets.push({
-        x: Math.random() * w * 1.1 - w * 0.1,
+        x: Math.random() * W * 1.1 - W * 0.1,
         y: -40,
         speed:
           CFG.cometSpeedMin +
@@ -177,9 +175,7 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     let t = 0;
     function draw() {
       if (!ctx || !canvas) return;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, W, H);
       t += 1;
 
       // ── Artistic nebulae (drifting soft radial clouds) ──
@@ -220,7 +216,6 @@ export function StarfieldCanvas({ className }: { className?: string }) {
           const tx = c.x - cosA * c.len;
           const ty = c.y - sinA * c.len;
 
-          // Bright purple-to-transparent gradient trail
           const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
           grad.addColorStop(0, `rgba(${R},${G},${B},${c.alpha})`);
           grad.addColorStop(0.35, `rgba(${R},${G},${B},${c.alpha * 0.5})`);
@@ -246,17 +241,11 @@ export function StarfieldCanvas({ className }: { className?: string }) {
           ctx.fillStyle = `rgba(${R},${G},${B},${c.alpha * 0.18})`;
           ctx.fill();
 
-          return c.alpha > 0 && c.y < h + 60 && c.x < w + 250;
+          return c.alpha > 0 && c.y < H + 60 && c.x < W + 250;
         });
       }
 
       rafId = requestAnimationFrame(draw);
-    }
-
-    function handleResize() {
-      resize();
-      initStars();
-      initNebulae();
     }
 
     resize();
@@ -265,13 +254,19 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     if (!reduceMotion.current) scheduleComet();
     draw();
 
-    window.addEventListener("resize", handleResize);
+    // Re-init on parent resize (hero height changes with content/responsive)
+    const ro = new ResizeObserver(() => {
+      resize();
+      initStars();
+      initNebulae();
+    });
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
 
     return () => {
       running = false;
       cancelAnimationFrame(rafId);
       if (cometTimer) clearTimeout(cometTimer);
-      window.removeEventListener("resize", handleResize);
+      ro.disconnect();
     };
   }, []);
 
@@ -281,12 +276,12 @@ export function StarfieldCanvas({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
       style={{
-        position: "fixed",
+        position: "absolute",
         top: 0,
         left: 0,
         width: "100%",
         height: "100%",
-        zIndex: 0,
+        zIndex: -10,
         pointerEvents: "none",
       }}
     />

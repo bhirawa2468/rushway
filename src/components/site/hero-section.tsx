@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Marquee } from "@/components/site/marquee";
 import { RushwayMark } from "@/components/site/rushway-mark";
+import { StarfieldCanvas } from "@/components/site/starfield-canvas";
 
 const STATUS_ITEMS = [
   "RUSHWAY®",
@@ -32,7 +33,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative overflow-hidden pt-16">
+    <section id="top" className="relative isolate overflow-hidden pt-16">
+      {/* Live cosmic backdrop — scoped to hero only (stars + comets + nebulae) */}
+      <StarfieldCanvas />
       {/* Faded celestial coordinate grid (over the live starfield canvas) */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-grid-fade opacity-50" />
       {/* Fine grain texture */}

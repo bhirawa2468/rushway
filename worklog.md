@@ -228,3 +228,20 @@ Work Log:
 
 Stage Summary:
 - Principle strip is now flat deep navy (no stars, no nebula). Role terms are verb-style: on-board / on-station / in-orbit. Work section keeps its starless+nebula treatment.
+
+---
+Task ID: 13
+Agent: main (Z.ai Code)
+Task: User wanted starry background + comets ONLY in the hero section — having it on all sections felt less dynamic. Move StarfieldCanvas from full-page fixed to hero-only.
+
+Work Log:
+- Refactored starfield-canvas.tsx: changed `position: fixed` → `position: absolute`, now uses parent (hero) dimensions instead of window dims for star/nebula/comet positioning. Added ResizeObserver on parent to re-init stars/nebulae on hero resize. Canvas now scoped to hero only.
+- Removed <StarfieldCanvas /> from page.tsx (was full-page fixed). Removed the z-10 content wrapper (no longer needed).
+- Added <StarfieldCanvas /> as first child inside hero section#top (which is relative overflow-hidden).
+- Fixed visibility bug: canvas used `zIndex: -10` but hero didn't create a stacking context, so canvas rendered behind the page's navy background (invisible). Added `isolate` to hero section className to establish a stacking context — now canvas -z-10 stays within hero, visible above page bg, behind hero content.
+- Work section: removed the starless clearing div (no longer needed — no stars there now). Kept .bg-nebula overlay for soft glow per earlier request.
+- Principle strip clearing kept (still hides hero canvas stars in that zone per earlier request).
+- Verified with VLM: Hero has stars + comets + nebula (comets captured in all 3 sequential frames). Work section: no stars, no comets, soft nebula only. Studio: clean deep navy, no stars/comets/nebula. No errors, no overflow (desktop+mobile), all 7 sections present. Lint 0/0.
+
+Stage Summary:
+- Starfield (stars + comets + nebulae) now scoped to hero section only. Other sections are clean/dynamic: Work has soft nebula glow, Studio/others are flat deep navy. Hero uses `isolate` to keep canvas visible.
