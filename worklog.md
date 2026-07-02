@@ -138,3 +138,17 @@ Stage Summary:
 - Verified with Agent Browser: canvas present & animating (pixel data differs across frames), comet captured in flight (white head + purple tail), all 7 sections present, no errors on full-page scroll, no overflow (desktop + mobile), rebrand intact, canvas survives scroll.
 - Lint 0/0. Dev server healthy on :3000.
 - Component: src/components/site/starfield-canvas.tsx. Reuses user's exact config + brand color #A78BFA.
+
+---
+Task ID: 7
+Agent: main (Z.ai Code)
+Task: Remove the shooting stars (comets) from the starfield canvas — user said they weren't visible. Keep twinkling stars + nebulae.
+
+Work Log:
+- Rewrote src/components/site/starfield-canvas.tsx: removed the Comet type, all comet config (cometAngle, cometSpeed/len/decay/spawn/maxActive), cosA/sinA, spawnComet(), scheduleComet(), the comet spawn timer, the entire comet render block, and cometTimer cleanup.
+- Kept: 220 twinkling stars (12% purple #A78BFA), 4 drifting artistic nebula clouds, DPR-aware rendering, resize handler, RAF cleanup.
+- Renamed cometR/G/B → purpleR/G/B for clarity (still #A78BFA, used for purple stars + nebula color stops).
+- Verified with Agent Browser: canvas alive & animating (pixel data differs across frames = twinkle + nebula drift), no comet code references remain, all 7 sections intact, no errors. Lint 0/0.
+
+Stage Summary:
+- Shooting stars/comets fully removed. Backdrop is now: twinkling starfield + drifting nebulae only. Layout unchanged.
