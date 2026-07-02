@@ -263,3 +263,22 @@ Work Log:
 
 Stage Summary:
 - Lighthouse optimizations: removed framer-motion (biggest JS consumer), canvas pauses when off-screen (main-thread savings), trimmed font weights (fewer requests), hero server-rendered (less hydration). Bundle -128K. No visual regressions.
+
+---
+Task ID: 15
+Agent: main (Z.ai Code)
+Task: Global Lighthouse optimization — field data showed US East/Australia 92 but France 74, Singapore 73, Spain 80, UK 77 (poor). Make hero lightweight even with meteor animation. Distant users suffer from high-latency JS download + main-thread blocking.
+
+Work Log:
+- Root cause: CrUX field data scores reflect real-user experience across regions. Distant users (Europe/Asia) download JS over high-latency connections, so payload size + main-thread blocking hurt FCP/LCP/TTI globally.
+- StarfieldCanvas rewritten for lightweight global performance:
+  - DEFERRED INIT: canvas setup now runs in requestIdleCallback (fallback setTimeout 120ms) so the hero headline (LCP element) paints immediately, then stars/comets kick in after first paint. Don't block LCP.
+  - THROTTLED TO ~30FPS: render every 2nd frame (frame%2), time advances by 2 to compensate. Halves main-thread work vs 60fps.
+  - REDUCED LOAD: starCount 220→130, nebulae 4→3, cometMaxActive 5→3, DPR cap 2→1.5. Less per-frame computation.
+  - BATCHED STAR DRAWS: group white stars and purple stars into two path+fill calls instead of N individual fills. Fewer context state changes.
+  - Kept all visual: comets still spawn (1100-2400ms), still visible, same purple #A78BFA + white head + gradient tail.
+- Added font preconnect to layout.tsx <head>: preconnect to fonts.googleapis.com + fonts.gstatic.com (crossOrigin). Faster font download for distant users — reduces critical request chain length.
+- Verified: hero renders correctly (headline visible immediately, stars + comets + nebula appear after idle), no visual regressions (VLM confirmed all 4 checks pass), no errors, no overflow (desktop+mobile), all 7 sections intact, rebrand intact, 2 preconnect links present.
+
+Stage Summary:
+- Hero is now lightweight for global users: canvas defers to idle (doesn't block LCP), renders at 30fps (halves main-thread work), fewer stars/nebulae/comets (less computation), batched draws, DPR capped at 1.5. Font preconnect reduces critical chain. Comets still visible. Lint 0/0.
