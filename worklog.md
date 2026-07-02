@@ -174,3 +174,16 @@ Work Log:
 
 Stage Summary:
 - Comets (shooting stars) restored and now clearly visible: brighter, longer trails, more frequent, more active at once. Starfield + nebulae unchanged.
+
+---
+Task ID: 9
+Agent: main (Z.ai Code)
+Task: Fix brand color showing orange instead of purple. User: "why the key colors back to orange? please use the previous purple ones."
+
+Work Log:
+- Diagnosed: globals.css brand tokens were already correctly set to purple (oklch(0.74 0.16 295) for .dark = celestial purple #A78BFA). No orange/amber references anywhere in src/. But the browser was computing an orange lab() value from the --brand variable — caused by a STALE .next Turbopack cache from the old GUBIK amber theme serving the previous CSS even after globals.css was updated.
+- Fix: stopped dev server, rm -rf .next (clear Turbopack cache), restarted bun run dev. Verified: --brand now computes to lab(67.669% 29.99 -52.18) = celestial purple (rgb ≈ 166,148,255 ≈ #A694FF, close to #A78BFA).
+- Verified with VLM across hero + approach + contact: ALL accent colors (glyphs ✦, highlights, hover borders, email link, button hovers, status dot, period after "Interfaces") are consistently celestial purple #A78BFA. No orange/amber visible anywhere. No errors. Lint 0/0.
+
+Stage Summary:
+- Root cause: stale .next cache. Fix: clear .next + restart. Purple is now rendering correctly across the entire site.
