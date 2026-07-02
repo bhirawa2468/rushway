@@ -214,3 +214,17 @@ Work Log:
 
 Stage Summary:
 - Backend is now in-house ("shipyard"). Starless+nebula zone spans principle strip → entire Work section → work footnote, with stars returning at the Studio section.
+
+---
+Task ID: 12
+Agent: main (Z.ai Code)
+Task: (1) Remove the nebula from the principle strip ("Strong visual. Light code. Clear flow.") — keep only the starless clearing. (2) Change "home-world" and "shipyard" role terms to verb-style terms like "on-board".
+
+Work Log:
+- Principle strip (hero-section.tsx): removed the .bg-nebula overlay div. Kept only the radial-gradient clearing that hides stars. Result: flat deep navy, no stars, no nebula. Verified DOM: 0 .bg-nebula divs in hero section. VLM confirmed: "flat deep navy with no purple nebula cloud glow or stars visible in this specific strip area".
+- Role terms (studio-section.tsx): changed to verb-style prepositional phrases matching the "on-station" pattern — Product & UI Design: "home-world" → "on-board"; Front-end: "on-station" (kept); Backend: "shipyard" → "in-orbit". All three are now verb-like, spacey, distinct, and in-house meaning. VLM confirmed: "ON-BOARD, ON-STATION, IN-ORBIT — all verb-style spacey terms."
+- Work section starless+nebula zone left intact (only the principle strip had its nebula removed).
+- Verified: no errors, no overflow. Lint 0/0.
+
+Stage Summary:
+- Principle strip is now flat deep navy (no stars, no nebula). Role terms are verb-style: on-board / on-station / in-orbit. Work section keeps its starless+nebula treatment.

@@ -187,7 +187,7 @@ export function HeroSection() {
         </Marquee>
       </div>
 
-      {/* Principle strip — starless clearing, soft nebula only */}
+      {/* Principle strip — starless clearing */}
       <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         {/* Clearing: fade out the stars in this zone */}
         <div
@@ -197,8 +197,6 @@ export function HeroSection() {
               "radial-gradient(ellipse 75% 100% at 50% 50%, var(--background) 40%, color-mix(in oklch, var(--background) 55%, transparent) 72%, transparent 100%)",
           }}
         />
-        {/* Soft local nebula glow on top of the clearing */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-nebula opacity-90" />
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}

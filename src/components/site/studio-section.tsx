@@ -3,9 +3,9 @@ import { Section, SectionLabel } from "@/components/site/section";
 import { Reveal } from "@/components/site/reveal";
 
 const ROLES = [
-  { role: "Product & UI Design", note: "home-world" },
+  { role: "Product & UI Design", note: "on-board" },
   { role: "Front-end", note: "on-station" },
-  { role: "Backend", note: "shipyard" },
+  { role: "Backend", note: "in-orbit" },
 ];
 
 export function StudioSection() {
