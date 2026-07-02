@@ -245,3 +245,21 @@ Work Log:
 
 Stage Summary:
 - Starfield (stars + comets + nebulae) now scoped to hero section only. Other sections are clean/dynamic: Work has soft nebula glow, Studio/others are flat deep navy. Hero uses `isolate` to keep canvas visible.
+
+---
+Task ID: 14
+Agent: main (Z.ai Code)
+Task: Address Lighthouse performance audit (score 82) — issues: unused JS, JS execution time, main-thread work, LCP, critical request chains.
+
+Work Log:
+- Identified bottlenecks: framer-motion (~224K chunk, heaviest dependency), canvas RAF running continuously even when off-screen, excessive font weights (Sora 5 weights, Inter 3 weights).
+- Replaced framer-motion entirely with CSS animations:
+  - Reveal component: rewrote to use IntersectionObserver + CSS transitions (opacity/transform). Zero JS framework dependency.
+  - Hero section: replaced all motion.* components with CSS keyframe animations (.hero-reveal-up for fade-up, .hero-headline-line for staggered slide-up). Added keyframes to globals.css. Hero is now a server component (no "use client") — less hydration JS.
+  - Removed framer-motion from package.json. Reinstalled: 409 → 406 packages.
+- Canvas main-thread optimization: added IntersectionObserver to StarfieldCanvas — when hero scrolls out of view, `inView` flag set to false, draw() skips all rendering (just re-schedules RAF). Saves continuous canvas rendering cycles when user is in other sections.
+- Font weight trimming: Sora 5→3 weights (400/500/600/700/800 → 600/700/800), Inter 3→2 weights (400/500/600 → 400/500). JetBrains Mono and Instrument Serif unchanged. Reduces font file count and download size.
+- Result: JS chunks 952K → 824K (-13%, framer-motion chunk eliminated). Font files reduced. No visual regressions (VLM verified: hero stars/nebula/logo intact, approach cards/glyphs intact). No errors, no overflow. Lint 0/0.
+
+Stage Summary:
+- Lighthouse optimizations: removed framer-motion (biggest JS consumer), canvas pauses when off-screen (main-thread savings), trimmed font weights (fewer requests), hero server-rendered (less hydration). Bundle -128K. No visual regressions.

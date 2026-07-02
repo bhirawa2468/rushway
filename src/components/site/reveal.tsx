@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion, type Variant } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type RevealProps = {
@@ -9,12 +8,13 @@ type RevealProps = {
   className?: string;
   delay?: number;
   y?: number;
-  as?: "div" | "span" | "li" | "p" | "h2" | "h3";
+  as?: "div" | "span" | "li" | "p";
   once?: boolean;
 };
 
 /**
- * Lightweight scroll reveal. Transform/opacity only — cheap to animate.
+ * Lightweight scroll reveal using IntersectionObserver + CSS transitions.
+ * No framer-motion dependency — ~0KB JS vs ~50KB+.
  */
 export function Reveal({
   children,
@@ -24,23 +24,42 @@ export function Reveal({
   as = "div",
   once = true,
 }: RevealProps) {
-  const MotionTag = motion[as] as typeof motion.div;
-  const hidden: Variant = { opacity: 0, y };
-  const visible: Variant = {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
-  };
+  const ref = React.useRef<HTMLElement>(null);
+  const [visible, setVisible] = React.useState(false);
 
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            if (once) obs.disconnect();
+          } else if (!once) {
+            setVisible(false);
+          }
+        });
+      },
+      { rootMargin: "-60px", threshold: 0.1 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [once]);
+
+  const Tag = as as React.ElementType;
   return (
-    <MotionTag
+    <Tag
+      ref={ref}
       className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: "-60px" }}
-      variants={{ hidden, visible }}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : `translateY(${y}px)`,
+        transition: `opacity 0.55s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.55s cubic-bezier(0.22,1,0.36,1) ${delay}s`,
+        willChange: "opacity, transform",
+      }}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

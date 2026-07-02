@@ -89,6 +89,7 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     let rafId = 0;
     let cometTimer: ReturnType<typeof setTimeout> | null = null;
     let running = true;
+    let inView = true; // pause RAF when hero is off-screen
     let W = 0;
     let H = 0;
 
@@ -175,6 +176,11 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     let t = 0;
     function draw() {
       if (!ctx || !canvas) return;
+      // Skip rendering when hero is off-screen — saves main-thread cycles
+      if (!inView) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, W, H);
       t += 1;
 
@@ -262,11 +268,23 @@ export function StarfieldCanvas({ className }: { className?: string }) {
     });
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
+    // Pause rendering when hero scrolls out of view — saves main-thread cycles
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          inView = entry.isIntersecting;
+        });
+      },
+      { threshold: 0 },
+    );
+    if (canvas.parentElement) io.observe(canvas.parentElement);
+
     return () => {
       running = false;
       cancelAnimationFrame(rafId);
       if (cometTimer) clearTimeout(cometTimer);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 

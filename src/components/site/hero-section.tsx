@@ -1,12 +1,10 @@
-"use client";
-
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Marquee } from "@/components/site/marquee";
 import { RushwayMark } from "@/components/site/rushway-mark";
 import { StarfieldCanvas } from "@/components/site/starfield-canvas";
+import { Reveal } from "@/components/site/reveal";
 
 const STATUS_ITEMS = [
   "RUSHWAY®",
@@ -28,8 +26,6 @@ const TICKER = [
   "User Flow",
   "Narrative",
 ];
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
   return (
@@ -67,71 +63,59 @@ export function HeroSection() {
 
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-24 sm:px-8 sm:pt-32 lg:pb-20 lg:pt-40">
         {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+        <div
+          className="hero-reveal-up flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+          style={{ animationDelay: "0s" }}
         >
           <span className="text-brand">[00]</span>
           <span className="h-px w-8 bg-border" />
           <span>Product &amp; UI Design Studio</span>
-        </motion.div>
+        </div>
 
-        {/* Headline */}
+        {/* Headline — staggered slide-up via CSS */}
         <h1 className="mt-7">
           <span className="block overflow-hidden pb-6 -mb-6">
-            <motion.span
-              className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.05 }}
+            <span
+              className="hero-headline-line block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
+              style={{ animationDelay: "0.05s" }}
             >
               Lightweight
-            </motion.span>
+            </span>
           </span>
           <span className="block overflow-hidden pb-6 -mb-6">
-            <motion.span
-              className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.13 }}
+            <span
+              className="hero-headline-line block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
+              style={{ animationDelay: "0.13s" }}
             >
               Product
-            </motion.span>
+            </span>
           </span>
           <span className="block overflow-hidden pb-6 -mb-6">
-            <motion.span
-              className="block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.7, ease, delay: 0.21 }}
+            <span
+              className="hero-headline-line block font-display text-[clamp(2.5rem,11vw,4.5rem)] font-bold leading-[0.92] tracking-[-0.03em] sm:text-7xl md:text-8xl lg:text-[7.5rem]"
+              style={{ animationDelay: "0.21s" }}
             >
               <span className="font-serif-it font-normal text-brand">
                 Interfaces
               </span>
               <span className="text-brand">.</span>
-            </motion.span>
+            </span>
           </span>
         </h1>
 
         {/* Tagline + stat row */}
         <div className="mt-12 grid grid-cols-1 gap-10 border-t border-border pt-8 lg:grid-cols-12">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.4 }}
-            className="col-span-1 max-w-xl text-pretty text-lg leading-snug text-foreground sm:text-xl lg:col-span-7"
+          <p
+            className="hero-reveal-up col-span-1 max-w-xl text-pretty text-lg leading-snug text-foreground sm:text-xl lg:col-span-7"
+            style={{ animationDelay: "0.4s" }}
           >
             For SaaS, apps, and interactive stories — interfaces that carry
             character without carrying weight.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.48 }}
-            className="col-span-1 lg:col-span-5"
+          <div
+            className="hero-reveal-up col-span-1 lg:col-span-5"
+            style={{ animationDelay: "0.48s" }}
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
               founded
@@ -144,27 +128,23 @@ export function HeroSection() {
                 Java · ID
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Supporting paragraph */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.56 }}
-          className="mt-10 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+        <p
+          className="hero-reveal-up mt-10 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+          style={{ animationDelay: "0.56s" }}
         >
           We design interfaces that are expressive where it matters and quiet
           where they should be — built light enough to load fast, clear enough
           to feel obvious, and shaped with enough character to be remembered.
-        </motion.p>
+        </p>
 
         {/* Soft CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.64 }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+        <div
+          className="hero-reveal-up mt-10 flex flex-wrap items-center gap-3"
+          style={{ animationDelay: "0.64s" }}
         >
           <Link
             href="#work"
@@ -173,7 +153,7 @@ export function HeroSection() {
             See selected work
             <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       {/* Ticker marquee */}
@@ -200,13 +180,7 @@ export function HeroSection() {
               "radial-gradient(ellipse 75% 100% at 50% 50%, var(--background) 40%, color-mix(in oklch, var(--background) 55%, transparent) 72%, transparent 100%)",
           }}
         />
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease }}
-          className="flex flex-col items-center gap-4 text-center"
-        >
+        <Reveal as="div" className="flex flex-col items-center gap-4 text-center">
           <RushwayMark size={28} className="animate-twinkle" />
           <p className="font-display text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl md:text-4xl">
             Strong visual. <span className="text-brand">Light code.</span> Clear
@@ -215,7 +189,7 @@ export function HeroSection() {
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
             Space to rush forward
           </p>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );
