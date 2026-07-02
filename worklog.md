@@ -187,3 +187,16 @@ Work Log:
 
 Stage Summary:
 - Root cause: stale .next cache. Fix: clear .next + restart. Purple is now rendering correctly across the entire site.
+
+---
+Task ID: 10
+Agent: main (Z.ai Code)
+Task: (1) Principle strip "Strong visual. Light code. Clear flow." should hide stars but keep soft nebulas. (2) Studio "what we run" role notes → spacey sci-fi pop-culture terms (all different, same meaning).
+
+Work Log:
+- Principle strip (hero-section.tsx): added a local "clearing" backdrop — a radial-gradient of --background (deep navy) solid at center (40%), fading to transparent at edges (100%), placed at -z-10 above the starfield canvas. This hides the twinkling stars in the strip zone. On top of the clearing, added a local .bg-nebula overlay (opacity-90) so the soft purple nebula glow still shows. Made the wrapper relative.
+- Studio "what we run" (studio-section.tsx): replaced role notes with sci-fi terms — Product & UI Design: "in-house" → "home-world"; Front-end: "in-house" → "on-station"; Backend: "with trusted partners" → "off-world relay". All different, all spacey pop-culture flavor, same meaning (2 local/in-house + 1 external/partnered).
+- Cleared .next cache + restarted to ensure fresh CSS. Verified with VLM: (1) principle strip stars absent, soft purple nebula still visible; (2) role labels render as HOME-WORLD / ON-STATION / OFF-WORLD RELAY (uppercase via CSS). No errors, no overflow. Lint 0/0.
+
+Stage Summary:
+- Principle strip is now a starless clearing with soft nebula glow. Studio role notes are spacey sci-fi terms (home-world, on-station, off-world relay).
