@@ -152,3 +152,25 @@ Work Log:
 
 Stage Summary:
 - Shooting stars/comets fully removed. Backdrop is now: twinkling starfield + drifting nebulae only. Layout unchanged.
+
+---
+Task ID: 8
+Agent: main (Z.ai Code)
+Task: Restore comets (shooting stars) and make them clearly visible. User clarified: "shooting star = comet" — they wanted comets SHOWN, not removed. Previous version had comets that were too faint/infrequent to see.
+
+Work Log:
+- Restored full comet system in starfield-canvas.tsx (Comet type, spawnComet, scheduleComet, render block, timer, cleanup).
+- Tuned for clear visibility (was too faint/infrequent before):
+  - Spawn frequency: 1800-3500ms → 900-2200ms (≈2x more frequent)
+  - Max active: 3 → 5
+  - Trail length: 70-140px → 120-240px (≈2x longer, stays on screen longer)
+  - Speed: 5-9 → 4-7 (slightly slower, more time to see)
+  - Decay: 0.004-0.009 → 0.0025-0.005 (≈40% slower fade, longer visible)
+  - Head size: 1-2.5 → 1.6-3 (bigger/brighter)
+  - Head fill alpha: 0.9 → 1.0 (full bright white core)
+  - Glow radius: 3x → 4x head, alpha 0.12 → 0.18 (stronger purple glow)
+  - Trail gradient: 0.9/0.4/0 → 1.0/0.5/0 (brighter trail)
+- Verified with Agent Browser + VLM across 5 frames (1s apart): comets clearly visible in 4/5 frames — bright white head + purple gradient tail, diagonal ~33° streaks across the starfield. Layout 7/7 intact, no overflow, rebrand intact, no errors. Lint 0/0.
+
+Stage Summary:
+- Comets (shooting stars) restored and now clearly visible: brighter, longer trails, more frequent, more active at once. Starfield + nebulae unchanged.
