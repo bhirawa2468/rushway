@@ -118,3 +118,23 @@ Stage Summary:
 - Dependency count: 66 → 17. UI component files: 48 → 11. Package count: 409 → 309.
 - Project jauh lebih ringan & cepat di-build — meminimalkan kemungkinan timeout/OOM saat deploy di sisi platform.
 - Lint 0/0, build sukses, dev server sehat di :3000.
+
+---
+Task ID: 6
+Agent: main (Z.ai Code)
+Task: Add animated starfield canvas (twinkling stars + comets + artistic nebulae) to hero background, per user's provided script. Respect existing layout. Ignore the raw <script> tag (Next.js doesn't use those) — convert to a proper React component.
+
+Work Log:
+- Converted the user's raw <canvas> + <script> snippet into a proper React/Next.js client component: src/components/site/starfield-canvas.tsx ("use client", useRef + useEffect, cleanup on unmount).
+- Preserved ALL the user's config values (starCount 220, twinkle ranges, 12% purple-star ratio, comet angle ~33°, comet speed/length/decay ranges, spawn 1.8–3.5s, max 3 active, brand color #A78BFA = rgb(167,139,250)).
+- Added ARTISTIC NEBULAE on top of the user's spec: 4 drifting soft-purple radial clouds at artistic positions, each with slow drift + breathing alpha — gives the "artistic nebulas if possible" the user asked for.
+- Made it production-grade: devicePixelRatio handling for crisp rendering (capped at 2x for perf), proper resize handler (re-init stars + nebulae on window resize), comet timer cleanup, requestAnimationFrame cancellation on unmount, prefers-reduced-motion support (renders static stars + nebulae, skips comets).
+- Wired into page.tsx: replaced the previous static bg-stars/bg-nebula divs with <StarfieldCanvas />. Wrapped all content in a relative z-10 div so it sits above the canvas (canvas uses zIndex:0, pointer-events:none, position:fixed).
+- Removed the hero's own static bg-stars + bg-nebula layers (would double up with the canvas) — kept the celestial coordinate grid + grain for depth.
+- All existing layout/sections preserved (7/7 sections intact: hero, work, studio, approach, expertise, convictions, notes, contact).
+
+Stage Summary:
+- Animated cosmic backdrop live: 220 twinkling stars (12% purple), timer-spawned comets (white head + purple gradient tail, ~33° diagonal, max 3 concurrent), 4 drifting artistic nebula clouds.
+- Verified with Agent Browser: canvas present & animating (pixel data differs across frames), comet captured in flight (white head + purple tail), all 7 sections present, no errors on full-page scroll, no overflow (desktop + mobile), rebrand intact, canvas survives scroll.
+- Lint 0/0. Dev server healthy on :3000.
+- Component: src/components/site/starfield-canvas.tsx. Reuses user's exact config + brand color #A78BFA.

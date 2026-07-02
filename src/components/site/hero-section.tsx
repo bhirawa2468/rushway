@@ -33,11 +33,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function HeroSection() {
   return (
     <section id="top" className="relative overflow-hidden pt-16">
-      {/* Deep-space starfield backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-stars opacity-90" />
-      {/* Nebula glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-nebula opacity-80" />
-      {/* Faded celestial coordinate grid */}
+      {/* Faded celestial coordinate grid (over the live starfield canvas) */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-grid-fade opacity-50" />
       {/* Fine grain texture */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-grain opacity-[0.03]" />
