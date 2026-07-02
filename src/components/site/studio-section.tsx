@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/reveal";
 const ROLES = [
   { role: "Product & UI Design", note: "home-world" },
   { role: "Front-end", note: "on-station" },
-  { role: "Backend", note: "off-world relay" },
+  { role: "Backend", note: "shipyard" },
 ];
 
 export function StudioSection() {

@@ -200,3 +200,17 @@ Work Log:
 
 Stage Summary:
 - Principle strip is now a starless clearing with soft nebula glow. Studio role notes are spacey sci-fi terms (home-world, on-station, off-world relay).
+
+---
+Task ID: 11
+Agent: main (Z.ai Code)
+Task: (1) Fix Backend role — user clarified backend is also in-house; "off-world relay" wrongly implied outsourcing. (2) Extend the starless+nebula zone from the principle strip through the entire Work section (to the "> a small studio" footnote).
+
+Work Log:
+- Answered user: "off-world relay" DID mean outsourcing ("off-world" = another planet/external, "relay" = beamed from elsewhere). Replaced with "shipyard" — a sci-fi term for in-house construction (Star Wars Kuat, Star Trek Utopia Planitia, The Expanse). All three roles now in-house: Product & UI Design = home-world, Front-end = on-station, Backend = shipyard.
+- Extended starless zone: added a clearing backdrop to the Work section (work-section.tsx) — linear-gradient solid --background navy 0–88%, fading to transparent at 100% (bottom edge) so it blends back into the starfield at the Studio section. Added .bg-nebula overlay (opacity-90) on top so the soft purple glow continues through the Work section. Made the section relative.
+- The principle strip clearing (already done in task 10) + the Work section clearing now form one continuous starless zone from "Strong visual. Light code. Clear flow." through "> a small studio — we take on a few projects at a time, on purpose."
+- Verified with VLM across 4 frames: principle strip (starless ✓), work top (starless ✓), work footnote (starless ✓), studio (stars return ✓). Nebula glow present throughout the starless zone. Backend term = shipyard, no outsourcing-sounding terms. No errors, no overflow. Lint 0/0.
+
+Stage Summary:
+- Backend is now in-house ("shipyard"). Starless+nebula zone spans principle strip → entire Work section → work footnote, with stars returning at the Studio section.
