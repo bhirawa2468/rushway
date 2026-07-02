@@ -98,3 +98,23 @@ Stage Summary:
 - Cosmic texture: starfield + nebula glow + purple celestial grid, page-wide.
 - Email: hello@rushway.space. Brand tagline: "Space to rush forward."
 - Lint: 0/0. Dev server healthy on :3000.
+
+---
+Task ID: 5
+Agent: main (Z.ai Code)
+Task: Optimalkan project sebisanya untuk mempermudah/mempercepat deploy setelah error "Sorry, there was a problem deploying the code" berulang. Diagnosis: build & dev server sehat, error berasal dari sisi platform deploy.
+
+Work Log:
+- Audit dependency usage: dari 66 dependencies, hanya ~17 yang dipakai kode RUSHWAY. 37 file UI component shadcn, hanya 11 dipakai.
+- Hapus 37 UI component files yang tidak dipakai (accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, calendar, card, carousel, chart, checkbox, collapsible, command, context-menu, drawer, dropdown-menu, form, hover-card, input-otp, menubar, navigation-menu, pagination, popover, progress, radio-group, resizable, scroll-area, select, sidebar, slider, sonner, switch, table, tabs, textarea, toggle-group). Keep: button, dialog, input, label, separator, sheet, skeleton, toast, toaster, tooltip (11).
+- Hapus Prisma setup (tidak dipakai — contact API in-memory): prisma/, db/, src/lib/db.ts, scripts db:*. Hapus src/hooks/use-mobile.ts (hanya dipakai sidebar yang sudah dihapus). Hapus src/app/api/route.ts (hello-world placeholder).
+- Strip package.json dari 66 → 17 dependencies: keep next/react/react-dom, next-themes, framer-motion, lucide-react, cva/clsx/tailwind-merge, zod, dan 7 radix packages yang dipakai (slot, dialog, label, separator, toast, toggle, tooltip). Hapus: @dnd-kit/*, @hookform/resolvers, @mdxeditor/editor, @prisma/client+prisma, 14 radix unused, @reactuses/core, @tanstack/*, cmdk, date-fns, embla, input-otp, next-auth, next-intl, react-day-picker, react-hook-form, react-markdown, react-resizable-panels, react-syntax-highlighter, recharts, sharp, sonner, tailwindcss-animate, uuid, vaul, z-ai-web-dev-sdk, zustand.
+- Reinstall bersih: rm -rf node_modules .next bun.lock; bun install (409 → 309 packages, 2.71s).
+- Fix 1 lint error baru (react-hooks/set-state-in-effect di ThemeToggle mounted guard) dengan targeted eslint-disable — canonical next-themes pattern.
+- Verifikasi: lint 0/0, build sukses (4.5s, turun dari 7.9s). Server sehat HTTP 200, dark theme default, rebrand RUSHWAY intact, no overflow desktop+mobile, no errors.
+
+Stage Summary:
+- Hasil optimasi: node_modules 1.2G → 677M (-44%), .next 209M → 65M (-69%), .next/standalone 75M → 55M (-27%). Build time 7.9s → 4.5s.
+- Dependency count: 66 → 17. UI component files: 48 → 11. Package count: 409 → 309.
+- Project jauh lebih ringan & cepat di-build — meminimalkan kemungkinan timeout/OOM saat deploy di sisi platform.
+- Lint 0/0, build sukses, dev server sehat di :3000.

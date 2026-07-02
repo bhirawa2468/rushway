@@ -36,7 +36,11 @@ function useScrolled(threshold = 24) {
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  React.useEffect(() => {
+    // Canonical next-themes mount guard — avoids hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
   const isDark = resolvedTheme === "dark";
   return (
     <button
